@@ -59,10 +59,10 @@ const jobs = [
 ];
 
 const skills = {
-  "Embedded & Automotive": ["Simulink / TargetLink", "Vector CANoe", "Vector CANape", "VT System", "ECU Diagnostics", "DoIP / XCP", "Fault Injection", "Trace32", "V-Model", "Requirements Engineering", "Restbus Simulation"],
+  "Embedded & Automotive": ["Simulink, TargetLink", "Vector CANoe", "Vector CANape", "VT System", "DoIP / XCP", "Fault Injection", "Trace32", "Requirements Engineering", "Restbus Simulation"],
   "LLM & AI": ["RAG", "Knowledge Graphs", "LangChain Agents", "LlamaIndex", "Prompt Engineering", "Text Embeddings", "Vector DBs", "MCP", "Azure OpenAI", "RAGAS", "Open WebUI"],
   "Programming": ["Python", "C", "C++", "Bash", "CAPL", "FastAPI", "Flask"],
-  "Cloud & DevOps": ["AWS", "GCP", "Azure Databricks", "Git", "GitLab CI/CD", "Docker", "Kubernetes", "Linux", "Grafana", "Prometheus", "Splunk", "AppDynamics", "Jira REST API"]
+  "Cloud & DevOps": ["AWS", "GCP", "Azure Databricks", "Git", "GitLab CI/CD", "Docker", "Kubernetes", "Linux", "Grafana", "Prometheus", "Splunk", "AppDynamics", "REST API"]
 };
 
 // ---------- Typing effect ----------
