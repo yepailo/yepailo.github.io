@@ -66,7 +66,7 @@ const skills = {
 };
 
 // ---------- Typing effect ----------
-const phrases = ["Test Automation Framework"., "HiL/MiL test setups.", "LLM pipelines with RAG.", "Automotive ECU diagnostics & flashing frameworks."];
+const phrases = ["Test Automation Framework.", "HiL/MiL test setups.", "LLM pipelines with RAG.", "Automotive ECU diagnostics & flashing frameworks."];
 const typed = document.getElementById("typed");
 let pi = 0, ci = 0, deleting = false;
 function type() {
