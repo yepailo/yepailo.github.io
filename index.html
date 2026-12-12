@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Yeldo Pailo · Applied AI Engineer for Embedded Systems</title>
-  <meta name="description" content="Yeldo Pailo, M.Sc. Electrical Engineering. Applied AI engineering for embedded and automotive systems: LLMs, RAG, LangChain agents, HiL/MiL verification.">
+  <title>Yeldo Pailo · Embedded Systems &amp; LLM Engineer</title>
+  <meta property="og:image" content="photo.jpg">
+  <meta name="description" content="Yeldo Pailo, M.Sc. Electrical Engineering. Embedded and automotive software verification (HiL/MiL, ECU diagnostics, CANoe) and LLM engineering (RAG, LangChain agents, MCP).">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -28,10 +29,11 @@
   <main id="top">
     <!-- HERO -->
     <section class="hero">
+      <div class="hero-text">
       <p class="mono kicker">Hi, I'm</p>
       <h1>Yeldo Pailo</h1>
       <h2>I build <span id="typed" class="accent"></span><span class="cursor">|</span></h2>
-      <p class="lead">Electrical Engineer (M.Sc., University of Stuttgart) focused on applied AI for embedded and automotive systems. I turn natural-language requirements into executable tests with LLMs, RAG and agents.</p>
+      <p class="lead">Electrical Engineer (M.Sc., University of Stuttgart) working across two worlds: <b>embedded &amp; automotive systems</b>, from HiL/MiL test benches to ECU diagnostics, and <b>LLM engineering</b>, from RAG pipelines to agents that run tests on their own.</p>
       <div class="cta">
         <a class="btn primary" href="#experience">See my work</a>
         <a class="btn" href="#contact">Get in touch</a>
@@ -39,30 +41,102 @@
       <div class="stats">
         <div><b data-count="5">0</b><span>engineering roles</span></div>
         <div><b data-count="3">0</b><span>roles at Mercedes-Benz</span></div>
-        <div><b data-count="20">0</b><span>+ tools &amp; frameworks</span></div>
+        <div><b data-count="2">0</b><span>core focus areas</span></div>
+      </div>
+      </div>
+      <div class="hero-photo">
+        <div class="photo-ring"><img src="photo.jpg" alt="Portrait of Yeldo Pailo" width="600" height="600"></div>
+        <span class="badge b1">🔌 Embedded</span>
+        <span class="badge b2">🧠 LLMs</span>
       </div>
     </section>
 
     <!-- ABOUT -->
     <section id="about" class="reveal">
       <h3 class="section-title"><span class="mono">01.</span> About me</h3>
-      <div class="about-grid">
+      <div class="focus">
+        <div class="card focus-card">
+          <p class="mono small">Focus 01</p>
+          <h4>🔌 Embedded &amp; Automotive</h4>
+          <p>HiL/MiL verification, ECU flashing &amp; diagnostics, fault injection, restbus simulation and test specifications for ADAS and thermal comfort systems at Mercedes-Benz.</p>
+          <div class="tags"><span>CANoe</span><span>CANape</span><span>VT System</span><span>Simulink/TargetLink</span><span>DoIP/XCP</span><span>Trace32</span><span>CAPL</span></div>
+        </div>
+        <div class="card focus-card">
+          <p class="mono small">Focus 02</p>
+          <h4>🧠 LLM Engineering</h4>
+          <p>RAG pipelines, knowledge graphs and LangChain agents with MCP tools that turn natural-language requirements into executable tests, plus an internal RAG assistant on Azure Databricks.</p>
+          <div class="tags"><span>Python</span><span>LangChain</span><span>RAG</span><span>FAISS</span><span>Knowledge Graphs</span><span>MCP</span><span>RAGAS</span></div>
+        </div>
+      </div>
+      <div class="about-text">
         <div>
-          <p>I sit at the intersection of <b>generative AI</b> and <b>automotive software verification</b>. At Mercedes-Benz I built an LLM-based pipeline that combines Retrieval-Augmented Generation, knowledge graphs and LangChain agents to derive test cases from system requirements and run them in Simulink automatically.</p>
-          <p>Before that I worked hands-on with HiL/MiL test benches, ECU diagnostics, fault injection and restbus simulation, and I bring DevOps foundations (CI/CD, Docker, Kubernetes, monitoring) from my time as a Systems Engineer at Infosys.</p>
-          <p>Right now I'm exploring <b>Robot Framework with ROS2</b> and building a GenAI side project that plans meals and generates an economical weekly grocery list.</p>
+          <p>My strength is that I understand <b>both sides</b>: how automotive embedded software is specified, flashed, debugged and verified on real ECUs, and how to build <b>LLM systems</b> that make that work faster and more consistent.</p>
+          <p>On the embedded side, I set up and ran a HiL test bench for the thermal comfort system, flashed and diagnosed multiple ECUs, wrote test specifications for DTC verification, built restbus simulations and CANoe/CANape panels, and supported ADAS software integration with GitLab CI/CD.</p>
+          <p>On the LLM side, my Master thesis at Mercedes-Benz produced a pipeline that uses an MCP client with Azure OpenAI and an MCP server of knowledge and execution tools to turn functional requirements into test cases and run them on a Simulink model automatically (see the architecture below). I also bring DevOps foundations (CI/CD, Docker, Kubernetes, monitoring) from Infosys.</p>
         </div>
-        <div class="card pipeline">
-          <p class="mono small">// my thesis pipeline, click a step</p>
-          <ol id="pipeline">
-            <li data-info="System and functional requirements written in natural language are the input, following the V-Model.">📄 Requirements</li>
-            <li data-info="RAG over a vector database plus a knowledge graph gives the LLM consistent domain context.">🔎 RAG + Knowledge Graph</li>
-            <li data-info="LangChain agents with prompt engineering and MCP tools reason over the requirement and draft test cases.">🤖 LangChain Agents</li>
-            <li data-info="Simulink test execution is exposed as an MCP tool, so agents run the generated tests themselves.">⚙️ Simulink via MCP</li>
-            <li data-info="Outputs are evaluated with RAGAS plus conformance and reproducibility metrics.">📊 Evaluation (RAGAS)</li>
-          </ol>
-          <p id="pipelineInfo" class="pipeline-info">Click a step to see what it does.</p>
+      </div>
+
+      <div class="card arch" id="arch">
+        <div class="arch-head">
+          <div>
+            <p class="mono small">// Master thesis · Mercedes-Benz AG</p>
+            <h4>Functional Testing of Software Requirements with an MCP Agent</h4>
+          </div>
+          <button class="btn" id="playFlow">▶ Play the flow</button>
         </div>
+
+        <div class="arch-grid">
+          <div class="inputs">
+            <div class="node input" data-step="0" data-info="Functional requirements written in natural language are the starting point of the pipeline.">Functional requirements</div>
+            <div class="node input" data-step="6" data-info="Signal details from A2L and MF4 files give the agent the names, meanings and units of the model's signals.">Signal details<small>A2L, MF4</small></div>
+            <div class="stack">
+            <div class="node input" data-step="6" data-info="System requirements are the knowledge base for the agent. They are also embedded into the FAISS vector database.">System requirements</div>
+            <div class="arrow-down">↓ <small>embedded</small></div>
+            <div class="node input" data-step="6" data-info="A FAISS vector database holds embeddings of the system requirements so the agent can retrieve the relevant ones by meaning (RAG).">Vector DB (FAISS)<small>Embeddings for RAG</small></div>
+            </div>
+          </div>
+
+          <div class="core">
+            <div class="box client">
+              <p class="box-title">🐍 Python App (MCP client) + LLM (Azure OpenAI)</p>
+              <div class="steps">
+                <div class="node step" data-step="1" data-info="The LLM rewrites each functional requirement to be clear, complete and testable before anything else happens.">Requirement enhancement</div>
+                <div class="node step" data-step="2" data-info="The client calls the MCP knowledge tools to pull in related system requirements, grouped requirements and signal meanings.">Context retrieval</div>
+                <div class="node step" data-step="3" data-info="With that context, the LLM derives use cases that describe how the function should behave.">Use case generation</div>
+                <div class="node step" data-step="4" data-info="Use cases are turned into concrete, executable test cases with input signals and expected results.">Test case generation</div>
+              </div>
+            </div>
+
+            <div class="links"><span>⇅ Retrieve context</span><span>↓ Run tests</span></div>
+
+            <div class="box server">
+              <p class="box-title">🧩 MCP server</p>
+              <div class="tools">
+                <div class="toolgroup knowledge">
+                  <p><b>Knowledge tools</b><small>Test case generation</small></p>
+                  <div class="node tool" data-step="2" data-info="fetch_sys_req() retrieves the system requirements related to the current functional requirement."><code>fetch_sys_req()</code><small>Retrieve system requirements</small></div>
+                  <div class="node tool" data-step="2" data-info="fetch_grouped_req() returns requirements grouped by function so the LLM sees the whole picture."><code>fetch_grouped_req()</code><small>Retrieve grouped requirements</small></div>
+                  <div class="node tool" data-step="2" data-info="fetch_signal_meaning() looks up signal details and units from the A2L/MF4 data."><code>fetch_signal_meaning()</code><small>Get signal details and units</small></div>
+                </div>
+                <div class="toolgroup execution">
+                  <p><b>Execution tools</b><small>Test case execution</small></p>
+                  <div class="node tool" data-step="5" data-info="import_test_data() loads the generated test signals into MATLAB as MAT data."><code>import_test_data()</code><small>Load signals (MAT)</small></div>
+                  <div class="node tool" data-step="5" data-info="run_simulation() executes the Simulink model under test with those signals."><code>run_simulation()</code><small>Execute Simulink model</small></div>
+                  <div class="node tool" data-step="5" data-info="get_results() returns the simulation logs to the agent so it can judge pass or fail."><code>get_results()</code><small>Return logs</small></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="links right"><span>⇅ Load, run, return</span></div>
+
+            <div class="bottom">
+              <div class="node input" data-step="7" data-info="The output: test results with logs and Simulink scope views for every generated test case.">Test results<small>Logs, Scope Views</small></div>
+              <span class="arrow-left">←</span>
+              <div class="node sim" data-step="5" data-info="MATLAB/Simulink runs the model under test, driven entirely by the agent through MCP.">MATLAB / Simulink<small>Simulink model under test</small></div>
+            </div>
+          </div>
+        </div>
+        <p id="archInfo" class="arch-info">Click any block, or press <b>Play the flow</b> to watch a requirement become a test result.</p>
       </div>
     </section>
 
@@ -90,8 +164,8 @@
         <article class="card project tilt">
           <p class="mono small">Master Thesis · 2025</p>
           <h4>Functional Testing of Thermal Comfort Systems using Generative AI</h4>
-          <p>A workflow that supports requirement understanding and automatic test case creation for functional testing, with a proof of concept that executes generated tests in Simulink.</p>
-          <div class="tags"><span>LLMs</span><span>RAG</span><span>LangChain</span><span>Simulink</span></div>
+          <p>A Python MCP client with Azure OpenAI that enhances functional requirements, retrieves context from MCP knowledge tools, generates use cases and test cases, and runs them on a Simulink model through MCP execution tools.</p>
+          <div class="tags"><span>MCP</span><span>Azure OpenAI</span><span>FAISS RAG</span><span>MATLAB/Simulink</span></div>
         </article>
         <article class="card project tilt">
           <p class="mono small">Research Thesis · 2023–24</p>
@@ -100,16 +174,16 @@
           <div class="tags"><span>Simulink</span><span>Fault Injection</span><span>Safety</span></div>
         </article>
         <article class="card project tilt">
-          <p class="mono small">Independent · 2026–now</p>
-          <h4>GenAI Meal &amp; Grocery Planner</h4>
-          <p>A personalised framework that goes from meal planning to generating an economical weekly grocery list using generative AI.</p>
-          <div class="tags"><span>GenAI</span><span>Python</span><span>Agents</span></div>
+          <p class="mono small">Mercedes-Benz · 2024</p>
+          <h4>Automated DTC Test Tool for Embedded Software</h4>
+          <p>A Python tool that automates Diagnostic Trouble Code testing on the HiL bench, supporting verification of OBD-relevant thermal comfort functions.</p>
+          <div class="tags"><span>Python</span><span>ECU Diagnostics</span><span>HiL</span><span>OBD</span></div>
         </article>
         <article class="card project tilt">
-          <p class="mono small">Learning · 2026–now</p>
-          <h4>Robot Framework + ROS2</h4>
-          <p>Implementing a distributed stack for motion execution, monitoring and runtime diagnostics, tested with Robot Framework.</p>
-          <div class="tags"><span>ROS2</span><span>Robot Framework</span><span>Testing</span></div>
+          <p class="mono small">University of Stuttgart · 2023</p>
+          <h4>Closed-loop MPPT Controller</h4>
+          <p>Designed and validated a maximum power point tracking control algorithm in C++ on an Arduino-based boost converter, with automated measurement via a Keithley SourceMeter.</p>
+          <div class="tags"><span>C++</span><span>Arduino</span><span>Power Electronics</span><span>Python</span></div>
         </article>
       </div>
       <div class="edu">
@@ -121,7 +195,7 @@
     <!-- CONTACT -->
     <section id="contact" class="reveal contact">
       <h3 class="section-title"><span class="mono">05.</span> Let's talk</h3>
-      <p class="lead">Open to roles in applied AI, LLM engineering, and automotive software verification &amp; validation in Germany.</p>
+      <p class="lead">Open to roles in embedded &amp; automotive software verification and LLM engineering in Germany, especially where the two meet.</p>
       <div class="cta">
         <a class="btn primary" href="mailto:yeldopailogigy@gmail.com">✉ Email me</a>
         <a class="btn" href="https://www.linkedin.com/in/yeldopailo" target="_blank" rel="noopener">in LinkedIn</a>

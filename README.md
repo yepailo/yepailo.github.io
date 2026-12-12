@@ -6,7 +6,7 @@ A static, no-build personal site (HTML + CSS + JS) for GitHub Pages.
 
 1. Sign in to GitHub (or create a free account). Note your **username**.
 2. Create a new repository named exactly **`<username>.github.io`** and set it to **Public**.
-3. In the new repo, click **Add file → Upload files** and drag in `index.html`, `style.css`, `script.js` (and this README). Click **Commit changes**.
+3. In the new repo, click **Add file → Upload files** and drag in `index.html`, `style.css`, `script.js`, `photo.jpg` (and this README). Click **Commit changes**.
 4. Go to **Settings → Pages**. Under *Build and deployment*, choose **Deploy from a branch**, branch **main**, folder **/ (root)**, then **Save**.
 5. Wait 1–2 minutes and open `https://<username>.github.io`.
 
@@ -27,6 +27,6 @@ git add . && git commit -m "Add profile site" && git push
 
 ## Optional extras
 
-- Add a photo: put `photo.jpg` in the repo and add `<img src="photo.jpg" alt="Yeldo Pailo">` in the hero section.
+- Change the photo: replace `photo.jpg` with a new square image of the same name.
 - Add a downloadable CV: upload `CV_Yeldo_Pailo.pdf` and link it with `<a class="btn" href="CV_Yeldo_Pailo.pdf">Download CV</a>`.
 - Link it from your GitHub profile README and LinkedIn "Featured" section.

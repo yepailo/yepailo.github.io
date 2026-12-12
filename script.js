@@ -59,14 +59,14 @@ const jobs = [
 ];
 
 const skills = {
-  "AI & ML": ["RAG", "Knowledge Graphs", "LangChain Agents", "LlamaIndex", "Prompt Engineering", "Text Embeddings", "Vector DBs (FAISS)", "MCP", "RAGAS", "Open WebUI"],
+  "Embedded & Automotive": ["HiL / MiL", "Simulink / TargetLink", "Vector CANoe", "Vector CANape", "VT System", "ECU Diagnostics", "DoIP / XCP", "Fault Injection", "Trace32", "V-Model", "Requirements Engineering", "Restbus Simulation"],
+  "LLM & AI": ["RAG", "Knowledge Graphs", "LangChain Agents", "LlamaIndex", "Prompt Engineering", "Text Embeddings", "Vector DBs (FAISS)", "MCP", "Azure OpenAI", "RAGAS", "Open WebUI"],
   "Programming": ["Python", "C", "C++", "Bash", "CAPL", "FastAPI", "Flask"],
-  "Automotive & Testing": ["HiL / MiL", "Simulink / TargetLink", "Vector CANoe", "Vector CANape", "VT System", "ECU Diagnostics", "DoIP / XCP", "Fault Injection", "Trace32", "V-Model", "Requirements Engineering", "Robot Framework", "ROS2"],
   "Cloud & DevOps": ["AWS", "GCP", "Azure Databricks", "Git", "GitLab CI/CD", "Docker", "Kubernetes", "Linux", "Grafana", "Prometheus", "Splunk", "AppDynamics", "Jira REST API"]
 };
 
 // ---------- Typing effect ----------
-const phrases = ["LLM pipelines for testing.", "RAG + knowledge graphs.", "LangChain agents with MCP tools.", "HiL/MiL verification setups.", "reliable automotive software."];
+const phrases = ["HiL/MiL test setups.", "LLM pipelines with RAG.", "ECU diagnostics & flashing tools.", "LangChain agents with MCP tools.", "reliable automotive software."];
 const typed = document.getElementById("typed");
 let pi = 0, ci = 0, deleting = false;
 function type() {
@@ -119,13 +119,42 @@ Object.entries(skills).forEach(([cat, list]) => list.forEach(s => {
   chips.appendChild(c);
 }));
 
-// ---------- Thesis pipeline ----------
-const info = document.getElementById("pipelineInfo");
-document.querySelectorAll("#pipeline li").forEach(li => li.addEventListener("click", () => {
-  document.querySelectorAll("#pipeline li").forEach(x => x.classList.remove("active"));
-  li.classList.add("active");
-  info.textContent = li.dataset.info;
-}));
+// ---------- Thesis architecture (interactive) ----------
+const archInfo = document.getElementById("archInfo");
+const nodes = document.querySelectorAll("#arch .node");
+const select = (els, text) => {
+  nodes.forEach(n => n.classList.remove("active"));
+  els.forEach(n => n.classList.add("active"));
+  archInfo.textContent = text;
+};
+nodes.forEach(n => n.addEventListener("click", () => { stopFlow(); select([n], n.dataset.info); }));
+
+const flow = [
+  [0, "1 · A functional requirement comes in."],
+  [1, "2 · The LLM enhances it so it is clear and testable."],
+  [2, "3 · The agent retrieves context through the MCP knowledge tools (system requirements, groups, signal meanings)."],
+  [6, "…backed by system requirements, the FAISS vector DB and A2L/MF4 signal details."],
+  [3, "4 · Use cases are generated from the enriched requirement."],
+  [4, "5 · Use cases become executable test cases."],
+  [5, "6 · The MCP execution tools load test data and run the Simulink model under test."],
+  [7, "7 · Logs and scope views come back as test results. Done, with no manual step in between."]
+];
+let flowTimer = null;
+const playBtn = document.getElementById("playFlow");
+function stopFlow() { clearTimeout(flowTimer); flowTimer = null; playBtn.textContent = "▶ Play the flow"; }
+playBtn.onclick = () => {
+  if (flowTimer) return stopFlow();
+  playBtn.textContent = "■ Stop";
+  let i = 0;
+  const tick = () => {
+    const [step, text] = flow[i];
+    select([...nodes].filter(n => +n.dataset.step === step), text);
+    i++;
+    flowTimer = i < flow.length ? setTimeout(tick, 2200) : (setTimeout(stopFlow, 2200), null);
+    if (!flowTimer) playBtn.textContent = "▶ Play again";
+  };
+  tick();
+};
 
 // ---------- Scroll reveal, counters, active nav ----------
 const io = new IntersectionObserver(entries => entries.forEach(e => {
