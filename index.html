@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yeldo Pailo · Applied AI Engineer for Embedded Systems</title>
+  <meta name="description" content="Yeldo Pailo, M.Sc. Electrical Engineering. Applied AI engineering for embedded and automotive systems: LLMs, RAG, LangChain agents, HiL/MiL verification.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="bg"></canvas>
+
+  <header class="nav">
+    <a href="#top" class="logo">YP<span>.</span></a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button id="themeToggle" aria-label="Toggle light or dark theme">☀</button>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <p class="mono kicker">Hi, I'm</p>
+      <h1>Yeldo Pailo</h1>
+      <h2>I build <span id="typed" class="accent"></span><span class="cursor">|</span></h2>
+      <p class="lead">Electrical Engineer (M.Sc., University of Stuttgart) focused on applied AI for embedded and automotive systems. I turn natural-language requirements into executable tests with LLMs, RAG and agents.</p>
+      <div class="cta">
+        <a class="btn primary" href="#experience">See my work</a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+      <div class="stats">
+        <div><b data-count="5">0</b><span>engineering roles</span></div>
+        <div><b data-count="3">0</b><span>roles at Mercedes-Benz</span></div>
+        <div><b data-count="20">0</b><span>+ tools &amp; frameworks</span></div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="reveal">
+      <h3 class="section-title"><span class="mono">01.</span> About me</h3>
+      <div class="about-grid">
+        <div>
+          <p>I sit at the intersection of <b>generative AI</b> and <b>automotive software verification</b>. At Mercedes-Benz I built an LLM-based pipeline that combines Retrieval-Augmented Generation, knowledge graphs and LangChain agents to derive test cases from system requirements and run them in Simulink automatically.</p>
+          <p>Before that I worked hands-on with HiL/MiL test benches, ECU diagnostics, fault injection and restbus simulation, and I bring DevOps foundations (CI/CD, Docker, Kubernetes, monitoring) from my time as a Systems Engineer at Infosys.</p>
+          <p>Right now I'm exploring <b>Robot Framework with ROS2</b> and building a GenAI side project that plans meals and generates an economical weekly grocery list.</p>
+        </div>
+        <div class="card pipeline">
+          <p class="mono small">// my thesis pipeline, click a step</p>
+          <ol id="pipeline">
+            <li data-info="System and functional requirements written in natural language are the input, following the V-Model.">📄 Requirements</li>
+            <li data-info="RAG over a vector database plus a knowledge graph gives the LLM consistent domain context.">🔎 RAG + Knowledge Graph</li>
+            <li data-info="LangChain agents with prompt engineering and MCP tools reason over the requirement and draft test cases.">🤖 LangChain Agents</li>
+            <li data-info="Simulink test execution is exposed as an MCP tool, so agents run the generated tests themselves.">⚙️ Simulink via MCP</li>
+            <li data-info="Outputs are evaluated with RAGAS plus conformance and reproducibility metrics.">📊 Evaluation (RAGAS)</li>
+          </ol>
+          <p id="pipelineInfo" class="pipeline-info">Click a step to see what it does.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="reveal">
+      <h3 class="section-title"><span class="mono">02.</span> Experience</h3>
+      <div class="timeline" id="timeline"></div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="reveal">
+      <h3 class="section-title"><span class="mono">03.</span> Skills</h3>
+      <div class="filters" id="skillFilters"></div>
+      <div class="chips" id="skillChips"></div>
+      <div class="langs">
+        <div><span>English</span><div class="bar"><i style="--w:95%"></i></div><small>Fluent</small></div>
+        <div><span>German</span><div class="bar"><i style="--w:65%"></i></div><small>Good</small></div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="reveal">
+      <h3 class="section-title"><span class="mono">04.</span> Projects &amp; Education</h3>
+      <div class="projects">
+        <article class="card project tilt">
+          <p class="mono small">Master Thesis · 2025</p>
+          <h4>Functional Testing of Thermal Comfort Systems using Generative AI</h4>
+          <p>A workflow that supports requirement understanding and automatic test case creation for functional testing, with a proof of concept that executes generated tests in Simulink.</p>
+          <div class="tags"><span>LLMs</span><span>RAG</span><span>LangChain</span><span>Simulink</span></div>
+        </article>
+        <article class="card project tilt">
+          <p class="mono small">Research Thesis · 2023–24</p>
+          <h4>Fault Modelling in Simulink: Methods and Impact Analysis</h4>
+          <p>Reviewed and implemented fault injection and modelling techniques and evaluated their impact on system behaviour in simulation.</p>
+          <div class="tags"><span>Simulink</span><span>Fault Injection</span><span>Safety</span></div>
+        </article>
+        <article class="card project tilt">
+          <p class="mono small">Independent · 2026–now</p>
+          <h4>GenAI Meal &amp; Grocery Planner</h4>
+          <p>A personalised framework that goes from meal planning to generating an economical weekly grocery list using generative AI.</p>
+          <div class="tags"><span>GenAI</span><span>Python</span><span>Agents</span></div>
+        </article>
+        <article class="card project tilt">
+          <p class="mono small">Learning · 2026–now</p>
+          <h4>Robot Framework + ROS2</h4>
+          <p>Implementing a distributed stack for motion execution, monitoring and runtime diagnostics, tested with Robot Framework.</p>
+          <div class="tags"><span>ROS2</span><span>Robot Framework</span><span>Testing</span></div>
+        </article>
+      </div>
+      <div class="edu">
+        <div class="card"><b>M.Sc. Electrical Engineering</b><span>University of Stuttgart, Germany · 2022–2025</span></div>
+        <div class="card"><b>B.Tech. (Honours) Electrical Engineering</b><span>APJ Abdul Kalam Technological University, India · 2016–2020</span></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="reveal contact">
+      <h3 class="section-title"><span class="mono">05.</span> Let's talk</h3>
+      <p class="lead">Open to roles in applied AI, LLM engineering, and automotive software verification &amp; validation in Germany.</p>
+      <div class="cta">
+        <a class="btn primary" href="mailto:yeldopailogigy@gmail.com">✉ Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/yeldopailo" target="_blank" rel="noopener">in LinkedIn</a>
+        <button class="btn" id="copyEmail">Copy email</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> Yeldo Pailo · Built with plain HTML, CSS &amp; JS · Hosted on GitHub Pages</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
